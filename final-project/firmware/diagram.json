@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "author": "Avazjon Islomov - Smart Pill Box",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledRed",
+      "top": -20,
+      "left": -190,
+      "attrs": {
+        "color": "red",
+        "label": "Take pill"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 90,
+      "left": -150,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledGreen",
+      "top": -20,
+      "left": -120,
+      "attrs": {
+        "color": "limegreen",
+        "label": "Taken / OK"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 120,
+      "left": -150,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "boot",
+      "top": 230,
+      "left": -200,
+      "attrs": {
+        "color": "black",
+        "label": "BOOT (on the board)"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -110,
+      "left": -60,
+      "attrs": {
+        "volume": "0.4"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:26",
+      "r1:2",
+      "red",
+      []
+    ],
+    [
+      "r1:1",
+      "ledRed:A",
+      "red",
+      []
+    ],
+    [
+      "ledRed:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:27",
+      "r2:2",
+      "green",
+      []
+    ],
+    [
+      "r2:1",
+      "ledGreen:A",
+      "green",
+      []
+    ],
+    [
+      "ledGreen:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:0",
+      "boot:1.r",
+      "gray",
+      []
+    ],
+    [
+      "boot:2.r",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:25",
+      "bz1:2",
+      "orange",
+      []
+    ],
+    [
+      "bz1:1",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
